@@ -1,0 +1,72 @@
+HORTIFRUTI LOCAL
+================
+
+INICIAR
+
+1. Abra um terminal nesta pasta.
+2. Execute: python3 server.py
+3. Abra http://127.0.0.1:8000/loja.html para comprar.
+4. Abra http://127.0.0.1:8000/admin.html para acompanhar pedidos e mudar status.
+
+O servidor usa somente a biblioteca padrão do Python e fica limitado ao
+computador local. Os arquivos de dados são criados na primeira inicialização.
+Para apenas criar os arquivos sem iniciar o servidor, execute:
+
+    python3 server.py --init-data
+
+SIMULAR COMPRAS
+
+Use o formulário “Simulador de compras aleatórias” na loja ou, com o servidor
+ativo, execute:
+
+    python3 simular_compras.py 25
+
+O número aceito é de 1 a 200 clientes por simulação. Cada cliente de teste é
+cadastrado, recebe um carrinho de produtos e envia um pedido para a loja. Os
+pedidos aparecem no painel administrativo. Os status iniciais são “Pedido
+recebido”; aceite e avance o pedido pelo simulador de cozinha/motoboy no painel.
+
+ARQUIVOS DE DADOS
+
+- clientes.dat: registros binários compatíveis com registro.h (int de 4 bytes,
+  nome de 100 bytes e endereço de 200 bytes; 304 bytes por cliente).
+- produtos.dat: registros binários de 108 bytes: id (int32), nome (64 bytes),
+  categoria (24 bytes), unidade (8 bytes), preço de venda (centavos) e cotação
+  de referência CEASA (centavos por unidade vendida).
+- estoque.dat: registros binários de 8 bytes: id do produto (int32) e
+  quantidade em milésimos da unidade de venda. Para “kg”, 1000 representa 1 kg;
+  para “un” e “maço”, 1000 representa uma unidade/maço.
+- pedidos.dat: lista JSON UTF-8 com os pedidos, itens, valores, clientes, datas
+  e status.
+- loja.dat: arquivo existente de lojas, mantido pelo programa em C.
+
+O cadastro C de clientes também grava clientes.dat:
+
+    clang lojas.c -o lojas
+    ./lojas
+
+Para consultar nomes ou endereços:
+
+    clang mostrar.c -o mostrar
+    ./mostrar clientes -n
+    ./mostrar clientes -e
+
+PREÇOS
+
+O catálogo inicial contém 37 produtos. As cotações atacadistas de referência
+foram consultadas na coluna “Do Dia” do boletim oficial da CEASA Curitiba de
+14/12/2026:
+
+https://www.ceasa.pr.gov.br/sites/ceasa/files/documento/2026-12/cotacaopdf14122026.pdf
+
+Os preços exibidos são demonstrativos: cotação por embalagem convertida para
+unidade de venda, mais 40%. Maçãs, bananas, laranjas e alface vendidos por
+unidade usam peso médio estimado. Ajuste preços, margem e estoque ao iniciar
+uma operação real; as cotações de atacado não substituem preços de varejo.
+
+BACKUP
+
+Pare o servidor antes de copiar ou editar os arquivos .dat. Faça cópias de
+clientes.dat, produtos.dat, estoque.dat e pedidos.dat antes de alterações
+manuais. Se existir cliente.dat legado e clientes.dat ainda não existir, o
+servidor ou o programa lojas.c migra os registros para o nome plural.

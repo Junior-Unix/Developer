@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Hortifruti Verde</title>
+  <link rel="stylesheet" href="loja.css">
+  <script src="loja.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="loja.html"><span aria-hidden="true">✳</span> Hortifruti Verde</a>
+    <a class="admin-link" href="admin.html">Painel administrativo ↗</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">FRESCOS, LOCAIS E SIMPLES</p>
+      <h1>Seu hortifruti em casa.</h1>
+      <p>Cadastre-se, escolha os produtos, confira o carrinho e acompanhe o pedido.</p>
+    </section>
+
+    <section class="panel registration-panel" aria-labelledby="registration-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">PRIMEIRO PASSO</p><h2 id="registration-title">Cadastro do cliente</h2></div>
+      </div>
+      <form id="customer-form" class="customer-form">
+        <label>Nome
+          <input name="name" type="text" maxlength="99" autocomplete="name" required>
+        </label>
+        <label>Endereço de entrega
+          <input name="address" type="text" maxlength="199" autocomplete="street-address" required>
+        </label>
+        <button class="button button-primary" type="submit">Cadastrar e começar</button>
+      </form>
+      <div id="customer-info" class="customer-info" hidden></div>
+      <p id="customer-feedback" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <div class="shopping-layout">
+      <section class="panel catalog-panel" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">CATÁLOGO</p><h2 id="catalog-title">Frutas, legumes e verduras</h2></div>
+          <span id="product-count" class="subtle"></span>
+        </div>
+        <div id="catalog" class="product-grid">
+          <p class="subtle">Carregando produtos...</p>
+        </div>
+      </section>
+
+      <aside class="panel cart-panel" aria-labelledby="cart-title">
+        <div class="section-heading"><div><p class="eyebrow">SUA COMPRA</p><h2 id="cart-title">Carrinho</h2></div></div>
+        <div id="cart-items" class="cart-items"><p class="subtle">Seu carrinho está vazio.</p></div>
+        <div class="cart-total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></div>
+        <button id="checkout-button" class="button button-primary checkout-button" type="button" disabled>Fechar pedido</button>
+        <p id="checkout-feedback" class="feedback" aria-live="polite"></p>
+        <section class="customer-orders">
+          <h3>Meus pedidos</h3>
+          <div id="customer-orders" class="order-list"><p class="subtle">Cadastre-se para acompanhar seus pedidos.</p></div>
+        </section>
+      </aside>
+    </div>
+
+    <details class="panel simulation-panel">
+      <summary>Simulador de compras aleatórias</summary>
+      <p>Gera clientes de teste, sorteia produtos e quantidades de consumo diário, monta o carrinho e fecha os pedidos. Eles aparecem no painel administrativo.</p>
+      <form id="simulation-form" class="simulation-form">
+        <label>Quantidade de clientes
+          <input name="count" type="number" min="1" max="200" value="10" required>
+        </label>
+        <button class="button button-secondary" type="submit">Simular cadastros e compras</button>
+      </form>
+      <p id="simulation-feedback" class="feedback" aria-live="polite"></p>
+    </details>
+
+    <p class="price-note">
+      Preços de demonstração calculados sobre a coluna “Do Dia” da cotação
+      <a href="https://www.ceasa.pr.gov.br/sites/ceasa/files/documento/2026-12/cotacaopdf14122026.pdf" target="_blank" rel="noreferrer">CEASA Curitiba de 14/12/2026</a>,
+      com acréscimo ilustrativo de 40%. Preços por unidade usam peso médio estimado; atualize o catálogo para refletir custos e margens reais.
+    </p>
+  </main>
+</body>
+</html>

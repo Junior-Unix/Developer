@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Painel de entregas</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Painel de entregas">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>entrega<span class="brand-light">.flow</span></span>
+      </a>
+
+      <p class="nav-label">MENU</p>
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-button active" data-view="overview" type="button">
+          <span class="nav-icon" aria-hidden="true">▦</span> Visão geral
+        </button>
+        <button class="nav-button" data-view="stores" type="button">
+          <span class="nav-icon" aria-hidden="true">⌂</span> Lojas
+        </button>
+        <button class="nav-button" data-view="clients" type="button">
+          <span class="nav-icon" aria-hidden="true">♙</span> Clientes
+        </button>
+        <button class="nav-button" data-view="deliveries" type="button">
+          <span class="nav-icon" aria-hidden="true">↗</span> Entregas
+        </button>
+        <p class="nav-label simulator-nav-label">SIMULADORES</p>
+        <button class="nav-button" data-view="sim-client" type="button">
+          <span class="nav-icon" aria-hidden="true">C</span> Cliente
+        </button>
+        <button class="nav-button" data-view="sim-kitchen" type="button">
+          <span class="nav-icon" aria-hidden="true">K</span> Cozinha
+        </button>
+        <button class="nav-button" data-view="sim-courier" type="button">
+          <span class="nav-icon" aria-hidden="true">M</span> Motoboy
+        </button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="live-dot" aria-hidden="true"></span>
+        <div><strong>Painel administrativo</strong><small>Dados locais</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Administração <span>/</span> <strong id="breadcrumb-current">Visão geral</strong></div>
+        <div class="topbar-actions">
+          <span class="local-status"><span class="live-dot" aria-hidden="true"></span><span id="backend-state">Modo de demonstração</span></span>
+          <a class="button button-secondary" href="loja.html">Abrir loja</a>
+          <button class="button button-primary" id="import-button" type="button">
+            <span aria-hidden="true">＋</span> Importar dados
+          </button>
+          <input id="file-input" type="file" accept=".dat,application/octet-stream" hidden>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">ACOMPANHAMENTO</p>
+          <h1 id="page-title">Visão geral</h1>
+          <p class="page-subtitle" id="page-subtitle">Acompanhe lojas, clientes e conexões de entrega em um só lugar.</p>
+        </div>
+        <span class="date-chip"><span aria-hidden="true">◷</span> Atualizado agora</span>
+      </section>
+
+      <section class="stats-grid" id="stats-grid" aria-label="Resumo">
+        <article class="stat-card">
+          <div class="stat-top"><span>Lojas cadastradas</span><span class="stat-icon purple" aria-hidden="true">⌂</span></div>
+          <strong id="store-count">0</strong>
+          <small id="store-note">Dados de exemplo</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Clientes</span><span class="stat-icon blue" aria-hidden="true">♙</span></div>
+          <strong id="client-count">0</strong>
+          <small id="client-note">Dados de exemplo</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Pedidos</span><span class="stat-icon orange" aria-hidden="true">↗</span></div>
+          <strong id="delivery-count">0</strong>
+          <small id="delivery-note">Simulação local</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Conexões no grafo</span><span class="stat-icon green" aria-hidden="true">⤳</span></div>
+          <strong id="connection-count">0</strong>
+          <small>Pedidos ligados aos clientes</small>
+        </article>
+      </section>
+
+      <section class="content-card graph-card" id="graph-section">
+        <div class="card-heading">
+          <div>
+            <h2>Conexões e relógios por pedido</h2>
+            <p>Cada linha liga o cliente ao pedido; o relógio no nó mostra o andamento da entrega.</p>
+          </div>
+          <span class="demo-badge" id="graph-data-badge"><span aria-hidden="true">●</span> Simulação local</span>
+        </div>
+        <div class="graph-legend">
+          <span><i class="legend-dot client-dot"></i> Clientes</span>
+          <span><i class="legend-line"></i> Pedido vinculado</span>
+          <span><i class="legend-clock" aria-hidden="true">◷</i> Pedido; clique para abrir</span>
+          <span><i class="legend-pointer global-pointer"></i> ETA</span>
+          <span><i class="legend-pointer sector-pointer"></i> Setor</span>
+          <span><i class="legend-pointer order-pointer"></i> Decisão</span>
+        </div>
+        <div class="graph-wrap">
+          <svg id="delivery-graph" class="delivery-graph" viewBox="0 0 1100 550" role="group" aria-label="Grafo com pedidos ligados aos clientes e relógios interativos"></svg>
+        </div>
+        <p class="graph-footnote">Clique em um relógio do grafo para ampliar o mostrador e consultar o cliente, ETA, setor, situação e próxima etapa. Com o servidor local ativo, pedidos e mudanças de status são gravados em pedidos.dat.</p>
+      </section>
+
+      <dialog class="clock-details-dialog" id="clock-details-dialog" aria-labelledby="clock-detail-title">
+        <div class="clock-dialog-shell">
+          <div class="clock-dialog-heading">
+            <div>
+              <p class="eyebrow" id="detail-dialog-eyebrow">ACOMPANHAMENTO DO PEDIDO</p>
+              <h2 id="clock-detail-title">Detalhes do pedido</h2>
+            </div>
+            <button class="icon-button" id="close-clock-details" type="button" aria-label="Fechar detalhes">×</button>
+          </div>
+          <div id="clock-details-content"></div>
+        </div>
+      </dialog>
+
+      <section class="content-card simulator-section" id="simulator-section" hidden></section>
+
+      <section class="content-card records-card" id="records-section">
+        <div class="card-heading records-heading">
+          <div>
+            <h2 id="records-title">Lojas cadastradas</h2>
+            <p id="records-description">Dados importados do arquivo loja.dat.</p>
+          </div>
+          <div class="record-actions">
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="Buscar registro..." aria-label="Buscar registro">
+            </label>
+            <button class="button button-secondary" data-view="stores" type="button">Mostrar lojas</button>
+            <button class="button button-secondary" data-view="clients" type="button">Mostrar clientes</button>
+            <button class="button button-secondary" data-view="deliveries" type="button">Mostrar entregas</button>
+            <button class="button button-primary add-client-trigger" id="create-client-button" type="button" hidden>＋ Adicionar cliente</button>
+          </div>
+        </div>
+        <section class="client-form-panel" id="client-form-panel" hidden aria-labelledby="client-form-title">
+          <div class="client-form-heading">
+            <div>
+              <h3 id="client-form-title">Novo cliente</h3>
+              <p>Com o servidor local ativo, o cadastro é gravado em clientes.dat. Sem o servidor, o painel prepara o arquivo para download.</p>
+            </div>
+            <button class="icon-button" id="close-client-form" type="button" aria-label="Fechar formulário">×</button>
+          </div>
+          <form id="client-form">
+            <div class="client-form-fields">
+              <label for="client-name">Nome do cliente
+                <input id="client-name" name="name" type="text" maxlength="99" autocomplete="name" required>
+              </label>
+              <label for="client-address">Endereço
+                <input id="client-address" name="address" type="text" maxlength="199" autocomplete="street-address" required>
+              </label>
+            </div>
+            <p class="form-feedback" id="client-form-feedback" aria-live="polite"></p>
+            <div class="client-form-actions">
+              <button class="button button-secondary" id="cancel-client-form" type="button">Cancelar</button>
+              <button class="button button-primary" type="submit">Cadastrar cliente</button>
+              <button class="button button-primary download-client-link" id="download-client-file" type="button" hidden>Salvar clientes.dat atualizado</button>
+            </div>
+          </form>
+        </section>
+        <div class="table-wrap">
+          <table>
+            <thead id="table-head"></thead>
+            <tbody id="records-body"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">▤</span>
+          <strong id="empty-title">Nenhum registro para mostrar</strong>
+          <span id="empty-description">Importe o arquivo .dat correspondente para carregar os dados.</span>
+          <button class="button button-secondary" id="empty-import-button" type="button">Importar arquivo</button>
+        </div>
+        <div class="table-footer" id="table-footer"></div>
+      </section>
+
+      <footer class="page-footer">Painel inicial · Os arquivos são lidos localmente no navegador.</footer>
+    </main>
+  </div>
+</body>
+</html>

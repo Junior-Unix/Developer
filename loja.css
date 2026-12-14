@@ -1,0 +1,95 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #00ff00;
+  background: #000000;
+  --black: #000000;
+  --green: #00ff00;
+  --yellow: #ffff00;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--black); color: var(--green); }
+a { color: var(--yellow); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.site-header { display: flex; min-height: 66px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 max(20px, calc((100% - 1220px) / 2)); border-bottom: 1px solid var(--green); }
+.brand { display: flex; align-items: center; gap: 9px; color: var(--green); font-size: 16px; font-weight: 800; text-decoration: none; }
+.brand span { font-size: 22px; }
+.admin-link { font-size: 12px; }
+main { width: min(1220px, calc(100% - 36px)); margin: 0 auto; padding: 30px 0 42px; }
+.intro { margin-bottom: 23px; }
+.eyebrow { margin: 0 0 7px; color: var(--yellow); font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+h1, h2, h3, p { margin-top: 0; }
+.intro h1 { margin-bottom: 7px; font-size: clamp(26px, 4vw, 40px); letter-spacing: -1px; }
+.intro > p:last-child { margin: 0; color: var(--green); font-size: 13px; }
+.panel { border: 1px solid var(--green); border-radius: 10px; background: var(--black); }
+.registration-panel { margin-bottom: 16px; padding: 17px; }
+.section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.section-heading h2 { margin: 0; font-size: 16px; }
+.section-heading .eyebrow { margin-bottom: 4px; }
+.customer-form { display: grid; grid-template-columns: minmax(160px, .7fr) minmax(240px, 1.3fr) auto; align-items: end; gap: 11px; }
+label { display: grid; gap: 6px; color: var(--green); font-size: 11px; font-weight: 600; }
+input { min-width: 0; min-height: 38px; padding: 0 10px; border: 1px solid var(--green); border-radius: 6px; outline: none; background: var(--black); color: var(--green); }
+input:focus { border-color: var(--yellow); }
+.customer-info { padding: 10px 12px; border: 1px solid var(--green); border-radius: 6px; font-size: 12px; }
+.customer-info[hidden] { display: none; }
+.shopping-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, .75fr); align-items: start; gap: 16px; }
+.catalog-panel, .cart-panel { padding: 17px; }
+.subtle { color: var(--green); font-size: 10px; opacity: .8; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px; }
+.product-card { display: grid; gap: 8px; padding: 11px; border: 1px solid var(--green); border-radius: 7px; }
+.product-card h3 { margin: 0; font-size: 12px; }
+.product-category { margin: 0; color: var(--green); font-size: 9px; opacity: .8; }
+.product-price { margin: 0; font-size: 15px; font-weight: 750; }
+.product-price small { font-size: 9px; font-weight: 400; }
+.market-reference { margin: -4px 0 0; color: var(--green); font-size: 9px; opacity: .8; }
+.product-actions { display: grid; grid-template-columns: minmax(75px, 1fr) auto; align-items: end; gap: 7px; }
+.product-actions input { min-height: 34px; padding: 0 7px; }
+.product-actions .button { min-height: 34px; padding: 0 9px; }
+.button { display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 6px; padding: 0 13px; border: 1px solid var(--green); border-radius: 6px; background: var(--black); color: var(--green); font-size: 11px; font-weight: 700; }
+.button:hover:not(:disabled) { border-color: var(--yellow); color: var(--yellow); }
+.button:disabled { cursor: not-allowed; opacity: .45; }
+.button-secondary { border-color: var(--yellow); color: var(--yellow); }
+.cart-items { display: grid; gap: 8px; }
+.cart-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; padding-bottom: 8px; border-bottom: 1px solid #00ff0060; }
+.cart-row-main { display: grid; gap: 3px; min-width: 0; }
+.cart-row-main strong { font-size: 11px; }
+.cart-row-main span { color: var(--green); font-size: 9px; opacity: .8; }
+.cart-row-actions { display: flex; align-items: center; gap: 5px; }
+.cart-row-actions input { width: 75px; min-height: 31px; padding: 0 5px; font-size: 10px; }
+.remove-item { border: 0; background: transparent; color: var(--yellow); font-size: 17px; }
+.cart-total { display: flex; align-items: center; justify-content: space-between; margin: 13px 0; padding-top: 11px; border-top: 1px solid var(--green); font-size: 12px; }
+.cart-total strong { font-size: 16px; }
+.checkout-button { width: 100%; }
+.feedback { min-height: 14px; margin: 8px 0 0; color: var(--yellow); font-size: 10px; line-height: 1.5; }
+.customer-orders { margin-top: 22px; padding-top: 13px; border-top: 1px solid var(--green); }
+.customer-orders h3 { margin-bottom: 9px; font-size: 12px; }
+.order-list { display: grid; gap: 7px; }
+.order-status { display: flex; justify-content: space-between; gap: 8px; padding: 8px; border: 1px solid var(--green); border-radius: 6px; font-size: 10px; }
+.order-status strong { color: var(--yellow); text-align: right; }
+.simulation-panel { margin-top: 16px; padding: 15px 17px; }
+.simulation-panel summary { cursor: pointer; font-size: 12px; font-weight: 700; }
+.simulation-panel > p { margin: 10px 0; color: var(--green); font-size: 10px; line-height: 1.5; }
+.simulation-form { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.simulation-form input { width: 145px; }
+.price-note { margin: 18px 0 0; color: var(--green); font-size: 10px; line-height: 1.6; opacity: .85; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+::selection { background: var(--green); color: var(--black); }
+
+@media (max-width: 850px) {
+  .shopping-layout { grid-template-columns: 1fr; }
+  .cart-panel { order: -1; }
+  .customer-form { grid-template-columns: 1fr 1fr; }
+  .customer-form .button { grid-column: span 2; }
+}
+
+@media (max-width: 520px) {
+  .site-header { min-height: 58px; padding: 0 14px; }
+  .brand { font-size: 13px; }
+  .admin-link { font-size: 10px; }
+  main { width: calc(100% - 24px); padding-top: 23px; }
+  .customer-form { grid-template-columns: 1fr; }
+  .customer-form .button { grid-column: auto; }
+  .catalog-panel, .cart-panel { padding: 13px; }
+}

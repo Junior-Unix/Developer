@@ -1,0 +1,12 @@
+.DS_Store
+*.dSYM/
+*.dat
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# Executáveis compilados
+/hello_world
+/lojas
+/mostrar
