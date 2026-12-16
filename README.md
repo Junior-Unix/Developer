@@ -18,11 +18,18 @@ docker compose up --build
 ```
 
 Abra <http://127.0.0.1:8000/loja.html> ou
-<http://127.0.0.1:8000/admin.html>. O Apache serve as páginas e encaminha a
-API ao container Python, que não fica exposto diretamente. Os dados ficam em
-`servidor-teste-python/` e persistem ao parar o container com `Ctrl+C`.
-Para usar outra porta local, execute `APACHE_PORT=8080 docker compose up --build`
-e acesse <http://127.0.0.1:8080/loja.html>. O simulador usa o Apache:
+<http://127.0.0.1:8000/admin.html> para a versão servida diretamente pelo
+Python. Compare com a versão Apache em <http://127.0.0.1:8080/loja.html> ou
+<http://127.0.0.1:8080/admin.html>. São dois containers e dois endereços,
+compartilhando a mesma API, estoque e pedidos. Os dados persistem em
+`servidor-teste-python/` ao parar os containers com `Ctrl+C`.
+Para usar, por exemplo, as portas `8001` e `8081`, respectivamente:
+
+```sh
+HORTIFRUTI_PORT=8001 APACHE_PORT=8081 docker compose up --build
+```
+
+O simulador usa o endereço Python por padrão ou pode apontar ao Apache:
 
 ```sh
 HORTIFRUTI_URL=http://127.0.0.1:8080 python3 servidor-teste-python/simular_compras.py 25
