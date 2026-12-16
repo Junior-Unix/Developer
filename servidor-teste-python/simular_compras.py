@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 import sys
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -18,7 +19,7 @@ def main():
         parser.error("a quantidade deve ficar entre 1 e 200")
 
     request = Request(
-        "http://127.0.0.1:8000/api/simulations",
+        f"http://127.0.0.1:{os.environ.get('HORTIFRUTI_PORT', '8000')}/api/simulations",
         data=json.dumps({"count": args.quantidade}).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",

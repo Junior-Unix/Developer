@@ -1,0 +1,13 @@
+services:
+  hortifruti:
+    build:
+      context: .
+      dockerfile: servidor-teste-python/Dockerfile
+    environment:
+      DATA_DIR: /data
+      HOST: 0.0.0.0
+      PORT: "8000"
+    ports:
+      - "127.0.0.1:${HORTIFRUTI_PORT:-8000}:8000"
+    volumes:
+      - ./servidor-teste-python:/data

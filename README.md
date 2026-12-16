@@ -1,7 +1,7 @@
 # Hortifruti local
 
-Este repositório separa os arquivos do software do servidor Python usado para
-executá-lo localmente:
+Este repositório separa os arquivos do software do servidor Python, que pode
+ser executado diretamente ou em um container Docker:
 
 - `software/`: páginas, estilos, JavaScript e fontes C.
 - `servidor-teste-python/`: servidor local, simulador de compras e dados
@@ -9,7 +9,30 @@ executá-lo localmente:
 
 ## Executar
 
-Na raiz do repositório, inicie o servidor:
+### Com Docker (recomendado)
+
+Na raiz do repositório:
+
+```sh
+docker compose up --build
+```
+
+Abra <http://127.0.0.1:8000/loja.html> ou
+<http://127.0.0.1:8000/admin.html>. Os dados ficam em
+`servidor-teste-python/` e persistem ao parar o container com `Ctrl+C`.
+Para usar outra porta local, execute `HORTIFRUTI_PORT=8080 docker compose up --build`
+e acesse <http://127.0.0.1:8080/loja.html>. O simulador usa a mesma porta com:
+
+```sh
+HORTIFRUTI_PORT=8080 python3 servidor-teste-python/simular_compras.py 25
+```
+
+Para executar em segundo plano, use `docker compose up --build -d`; para
+encerrar, `docker compose down`.
+
+### Sem Docker
+
+Como alternativa, na raiz do repositório inicie o servidor diretamente:
 
 ```sh
 python3 servidor-teste-python/server.py

@@ -1,0 +1,12 @@
+.git
+.vscode
+.env
+.env.*
+**/.DS_Store
+**/*.dat
+**/*.dSYM
+**/__pycache__/
+**/*.py[cod]
+**/hello_world
+**/lojas
+**/mostrar

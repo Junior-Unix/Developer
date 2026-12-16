@@ -16,11 +16,14 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 SOFTWARE_ROOT = ROOT.parent / "software"
-CLIENTS_FILE = ROOT / "clientes.dat"
-LEGACY_CLIENTS_FILE = ROOT / "cliente.dat"
-PRODUCTS_FILE = ROOT / "produtos.dat"
-STOCK_FILE = ROOT / "estoque.dat"
-ORDERS_FILE = ROOT / "pedidos.dat"
+DATA_ROOT = Path(os.environ.get("DATA_DIR", ROOT)).resolve()
+HOST = os.environ.get("HOST", "127.0.0.1")
+PORT = int(os.environ.get("PORT", "8000"))
+CLIENTS_FILE = DATA_ROOT / "clientes.dat"
+LEGACY_CLIENTS_FILE = DATA_ROOT / "cliente.dat"
+PRODUCTS_FILE = DATA_ROOT / "produtos.dat"
+STOCK_FILE = DATA_ROOT / "estoque.dat"
+ORDERS_FILE = DATA_ROOT / "pedidos.dat"
 CLIENT_STRUCT = struct.Struct("<i100s200s")
 PRODUCT_STRUCT = struct.Struct("<i64s24s8sii")
 STOCK_STRUCT = struct.Struct("<ii")
@@ -133,7 +136,7 @@ def encode_stock(stock):
 
 
 def atomic_write(path, content):
-    handle, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=ROOT)
+    handle, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=DATA_ROOT)
     try:
         with os.fdopen(handle, "wb") as temporary_file:
             temporary_file.write(content)
@@ -564,6 +567,7 @@ class StoreHandler(SimpleHTTPRequestHandler):
 
 
 def main():
+    DATA_ROOT.mkdir(parents=True, exist_ok=True)
     if len(sys.argv) == 2 and sys.argv[1] == "--init-data":
         ensure_data_files()
         print("Arquivos locais inicializados: clientes.dat, produtos.dat, estoque.dat e pedidos.dat.")
@@ -573,9 +577,9 @@ def main():
         return 2
 
     ensure_data_files()
-    server = ThreadingHTTPServer(("127.0.0.1", 8000), StoreHandler)
-    print("Loja local disponível em http://127.0.0.1:8000/loja.html")
-    print("Painel administrativo em http://127.0.0.1:8000/admin.html")
+    server = ThreadingHTTPServer((HOST, PORT), StoreHandler)
+    print(f"Loja local disponível em http://127.0.0.1:{PORT}/loja.html")
+    print(f"Painel administrativo em http://127.0.0.1:{PORT}/admin.html")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
