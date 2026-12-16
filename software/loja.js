@@ -6,6 +6,7 @@ const statusLabels = {
   preparing: "Sendo preparado",
   ready: "Pronto para retirada",
   courier_assigned: "Motoboy a caminho da loja",
+  courier_at_store: "Entregador chegou à loja",
   picked_up: "Pedido retirado",
   delivered: "Pedido entregue",
   cancelled: "Pedido cancelado"
@@ -285,7 +286,7 @@ elements.simulationForm.addEventListener("submit", async (event) => {
 });
 
 refreshData().catch((error) => {
-  elements.catalog.innerHTML = `<p class="feedback">Não foi possível carregar o catálogo: ${escapeHtml(error.message)}. Inicie o servidor local com <code>python3 server.py</code>.</p>`;
+  elements.catalog.innerHTML = `<p class="feedback">Não foi possível carregar o catálogo: ${escapeHtml(error.message)}. Inicie o servidor local com <code>python3 servidor-teste-python/server.py</code>.</p>`;
 });
 window.setInterval(() => {
   refreshData().catch((error) => {

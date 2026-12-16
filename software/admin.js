@@ -55,8 +55,9 @@ const orderStatusDetails = {
   received: { label: "Pedido recebido", sector: "Recebimento", sectorIndex: 0, decision: "Recebido", decisionIndex: 0, remainingMinutes: 45 },
   accepted: { label: "Pedido aceito", sector: "Cozinha", sectorIndex: 1, decision: "Aceito", decisionIndex: 1, remainingMinutes: 40 },
   preparing: { label: "Sendo preparado", sector: "Cozinha", sectorIndex: 1, decision: "Aceito", decisionIndex: 1, remainingMinutes: 32 },
-  ready: { label: "Pronto para retirada", sector: "Expedição", sectorIndex: 2, decision: "Aceito", decisionIndex: 1, remainingMinutes: 22 },
+  ready: { label: "Pronto, aguardando entregador", sector: "Expedição", sectorIndex: 2, decision: "Aceito", decisionIndex: 1, remainingMinutes: 22 },
   courier_assigned: { label: "Motoboy se dirigindo ao restaurante", sector: "Expedição", sectorIndex: 2, decision: "Aceito", decisionIndex: 1, remainingMinutes: 18 },
+  courier_at_store: { label: "Entregador no local", sector: "Expedição", sectorIndex: 2, decision: "Aceito", decisionIndex: 1, remainingMinutes: 15 },
   picked_up: { label: "Pedido retirado", sector: "Entrega", sectorIndex: 3, decision: "Aceito", decisionIndex: 1, remainingMinutes: 8 },
   delivered: { label: "Pedido entregue", sector: "Finalizado", sectorIndex: 4, decision: "Aceito", decisionIndex: 1, remainingMinutes: 0 },
   cancelled: { label: "Pedido cancelado", sector: "Cancelado", sectorIndex: 5, decision: "Cancelado", decisionIndex: 2, remainingMinutes: null }
@@ -67,7 +68,8 @@ const orderNextAction = {
   accepted: { responsible: "Cozinha", next: "Iniciar o preparo." },
   preparing: { responsible: "Cozinha", next: "Marcar o pedido como pronto para retirada." },
   ready: { responsible: "Motoboy", next: "Aceitar a entrega e se dirigir à loja." },
-  courier_assigned: { responsible: "Motoboy", next: "Confirmar a retirada no restaurante." },
+  courier_assigned: { responsible: "Motoboy", next: "Confirmar chegada ao restaurante." },
+  courier_at_store: { responsible: "Motoboy", next: "Confirmar a retirada no restaurante." },
   picked_up: { responsible: "Motoboy", next: "Confirmar a entrega ao cliente." },
   delivered: { responsible: "Concluído", next: "Nenhuma. O pedido foi finalizado." },
   cancelled: { responsible: "Cancelado", next: "Nenhuma. O pedido foi encerrado." }
@@ -79,6 +81,7 @@ const initialOrderStatuses = [
   "preparing",
   "ready",
   "courier_assigned",
+  "courier_at_store",
   "picked_up",
   "delivered",
   "cancelled"
@@ -134,6 +137,24 @@ const elements = {
   emptyDescription: document.querySelector("#empty-description")
 };
 let clientDataBuffer = null;
+
+function updateStageClocks() {
+  document.querySelectorAll("[data-stage-clock]").forEach((clock) => {
+    const startedAt = Date.parse(clock.dataset.stageClock || "");
+    if (!Number.isFinite(startedAt)) {
+      clock.textContent = "—";
+      return;
+    }
+
+    const elapsedSeconds = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+    const hours = String(Math.floor(elapsedSeconds / 3600)).padStart(2, "0");
+    const minutes = String(Math.floor((elapsedSeconds % 3600) / 60)).padStart(2, "0");
+    const seconds = String(elapsedSeconds % 60).padStart(2, "0");
+    clock.textContent = `${hours}:${minutes}:${seconds} neste status`;
+  });
+}
+
+setInterval(updateStageClocks, 1000);
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -589,8 +610,9 @@ function renderOrdersTable() {
     received: { next: "accepted", label: "Aceitar" },
     accepted: { next: "preparing", label: "Iniciar preparo" },
     preparing: { next: "ready", label: "Marcar pronto" },
-    ready: { next: "courier_assigned", label: "Encaminhar motoboy" },
-    courier_assigned: { next: "picked_up", label: "Confirmar retirada" },
+    ready: { next: "courier_assigned", label: "Acionar entregador" },
+    courier_assigned: { next: "courier_at_store", label: "Confirmar chegada" },
+    courier_at_store: { next: "picked_up", label: "Confirmar retirada" },
     picked_up: { next: "delivered", label: "Confirmar entrega" }
   };
   elements.recordTitle.textContent = "Pedidos da loja";
@@ -604,7 +626,7 @@ function renderOrdersTable() {
         <td class="record-name">${escapeHtml(order.customer)}</td>
         <td>${escapeHtml(order.item)}</td>
         <td>${formatPrice(order.price)}</td>
-        <td><span class="record-badge">${escapeHtml(orderStatusDetails[order.status].label)}</span></td>
+        <td><span class="record-badge">${escapeHtml(orderStatusDetails[order.status].label)}</span><br><span class="order-stage-clock" data-stage-clock="${escapeHtml(order.statusChangedAt || order.createdAt || "")}">—</span></td>
         <td>${action ? `<button class="button button-secondary table-order-action" type="button" data-order-id="${order.id}" data-next-status="${action.next}">${escapeHtml(action.label)}</button>` : "—"}</td>
       </tr>`;
   }).join("");

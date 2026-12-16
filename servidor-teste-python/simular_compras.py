@@ -37,7 +37,7 @@ def main():
     except URLError as error:
         print(
             f"Não foi possível conectar à loja local: {error.reason}. "
-            "Inicie primeiro o servidor com python3 server.py.",
+            "Inicie primeiro o servidor com python3 servidor-teste-python/server.py.",
             file=sys.stderr,
         )
         return 1

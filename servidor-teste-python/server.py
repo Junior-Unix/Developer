@@ -15,6 +15,7 @@ from urllib.parse import urlparse
 
 
 ROOT = Path(__file__).resolve().parent
+SOFTWARE_ROOT = ROOT.parent / "software"
 CLIENTS_FILE = ROOT / "clientes.dat"
 LEGACY_CLIENTS_FILE = ROOT / "cliente.dat"
 PRODUCTS_FILE = ROOT / "produtos.dat"
@@ -351,6 +352,7 @@ def build_order(order_id, client, cart, products_by_id, stock):
         "price": total_cents / 100,
         "status": "received",
         "createdAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "statusChangedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
 
 
@@ -431,7 +433,8 @@ def update_order_status(order_id, next_status):
         "accepted": {"preparing"},
         "preparing": {"ready"},
         "ready": {"courier_assigned"},
-        "courier_assigned": {"picked_up"},
+        "courier_assigned": {"courier_at_store"},
+        "courier_at_store": {"picked_up"},
         "picked_up": {"delivered"},
         "delivered": set(),
         "cancelled": set(),
@@ -445,6 +448,7 @@ def update_order_status(order_id, next_status):
     if next_status not in transitions[order["status"]]:
         raise RequestError(409, "Essa etapa não pode ser aplicada ao estado atual do pedido.")
     order["status"] = next_status
+    order["statusChangedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     atomic_write(
         ORDERS_FILE,
         (json.dumps(orders, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
@@ -454,7 +458,7 @@ def update_order_status(order_id, next_status):
 
 class StoreHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(ROOT), **kwargs)
+        super().__init__(*args, directory=str(SOFTWARE_ROOT), **kwargs)
 
     def send_json(self, status, payload):
         data = (json.dumps(payload, ensure_ascii=False) + "\n").encode("utf-8")
