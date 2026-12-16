@@ -18,8 +18,9 @@ def main():
     if not 1 <= args.quantidade <= 200:
         parser.error("a quantidade deve ficar entre 1 e 200")
 
+    base_url = os.environ.get("HORTIFRUTI_URL", "http://127.0.0.1:8000").rstrip("/")
     request = Request(
-        f"http://127.0.0.1:{os.environ.get('HORTIFRUTI_PORT', '8000')}/api/simulations",
+        f"{base_url}/api/simulations",
         data=json.dumps({"count": args.quantidade}).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",

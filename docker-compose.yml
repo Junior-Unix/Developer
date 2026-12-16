@@ -7,7 +7,24 @@ services:
       DATA_DIR: /data
       HOST: 0.0.0.0
       PORT: "8000"
-    ports:
-      - "127.0.0.1:${HORTIFRUTI_PORT:-8000}:8000"
+    expose:
+      - "8000"
     volumes:
       - ./servidor-teste-python:/data
+
+  apache:
+    build:
+      context: .
+      dockerfile: apache/Dockerfile
+    depends_on:
+      hortifruti:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${APACHE_PORT:-8000}:80"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1/loja.html && wget -q -O /dev/null http://127.0.0.1/api/bootstrap
+      interval: 30s
+      timeout: 5s
+      retries: 3
