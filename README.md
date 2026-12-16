@@ -17,12 +17,13 @@ Na raiz do repositório:
 docker compose up --build
 ```
 
-Abra <http://127.0.0.1:8000/loja.html> ou
-<http://127.0.0.1:8000/admin.html> para a versão servida diretamente pelo
-Python. Compare com a versão Apache em <http://127.0.0.1:8080/loja.html> ou
-<http://127.0.0.1:8080/admin.html>. São dois containers e dois endereços,
-compartilhando a mesma API, estoque e pedidos. Os dados persistem em
-`servidor-teste-python/` ao parar os containers com `Ctrl+C`.
+O container `hortifruti` roda o software da loja em Debian 13 Trixie com Python
+e atende diretamente em <http://127.0.0.1:8000/loja.html> e
+<http://127.0.0.1:8000/admin.html>. O Apache atende em
+<http://127.0.0.1:8080/loja.html> e <http://127.0.0.1:8080/admin.html>, servindo
+a interface e encaminhando a API ao container Debian pela rede privada do
+Compose. Os dois endereços compartilham API, estoque e pedidos. Os dados
+persistem em `servidor-teste-python/` ao parar os containers com `Ctrl+C`.
 Para usar, por exemplo, as portas `8001` e `8081`, respectivamente:
 
 ```sh
