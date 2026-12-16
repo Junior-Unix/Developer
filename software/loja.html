@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#000000">
   <title>Hortifruti Verde</title>
   <link rel="stylesheet" href="loja.css">
-  <script src="loja.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,7 +17,7 @@
     <section class="intro">
       <p class="eyebrow">FRESCOS, LOCAIS E SIMPLES</p>
       <h1>Seu hortifruti em casa.</h1>
-      <p>Cadastre-se, escolha os produtos, confira o carrinho e acompanhe o pedido.</p>
+      <p>Visualização estática: cadastro, compras e pedidos estão desativados.</p>
     </section>
 
     <section class="panel registration-panel" aria-labelledby="registration-title">
@@ -27,12 +26,12 @@
       </div>
       <form id="customer-form" class="customer-form">
         <label>Nome
-          <input name="name" type="text" maxlength="99" autocomplete="name" required>
+          <input name="name" type="text" maxlength="99" autocomplete="name" required disabled>
         </label>
         <label>Endereço de entrega
-          <input name="address" type="text" maxlength="199" autocomplete="street-address" required>
+          <input name="address" type="text" maxlength="199" autocomplete="street-address" required disabled>
         </label>
-        <button class="button button-primary" type="submit">Cadastrar e começar</button>
+        <button class="button button-primary" type="submit" disabled>Cadastrar e começar</button>
       </form>
       <div id="customer-info" class="customer-info" hidden></div>
       <p id="customer-feedback" class="feedback" aria-live="polite"></p>
@@ -42,10 +41,9 @@
       <section class="panel catalog-panel" aria-labelledby="catalog-title">
         <div class="section-heading">
           <div><p class="eyebrow">CATÁLOGO</p><h2 id="catalog-title">Frutas, legumes e verduras</h2></div>
-          <span id="product-count" class="subtle"></span>
         </div>
         <div id="catalog" class="product-grid">
-          <p class="subtle">Carregando produtos...</p>
+          <p class="subtle">O catálogo dinâmico não está disponível nesta versão estática.</p>
         </div>
       </section>
 
@@ -61,18 +59,6 @@
         </section>
       </aside>
     </div>
-
-    <details class="panel simulation-panel">
-      <summary>Simulador de compras aleatórias</summary>
-      <p>Gera clientes de teste, sorteia produtos e quantidades de consumo diário, monta o carrinho e fecha os pedidos. Eles aparecem no painel administrativo.</p>
-      <form id="simulation-form" class="simulation-form">
-        <label>Quantidade de clientes
-          <input name="count" type="number" min="1" max="200" value="10" required>
-        </label>
-        <button class="button button-secondary" type="submit">Simular cadastros e compras</button>
-      </form>
-      <p id="simulation-feedback" class="feedback" aria-live="polite"></p>
-    </details>
 
     <p class="price-note">
       Preços de demonstração calculados sobre a coluna “Do Dia” da cotação

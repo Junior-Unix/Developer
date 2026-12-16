@@ -1,8 +1,6 @@
 .DS_Store
 *.dSYM/
 *.dat
-__pycache__/
-*.pyc
 .env
 .env.*
 
@@ -13,5 +11,5 @@ __pycache__/
 /software/hello_world
 /software/lojas
 /software/mostrar
-/servidor-teste-python/lojas
-/servidor-teste-python/mostrar
+/dados/lojas
+/dados/mostrar

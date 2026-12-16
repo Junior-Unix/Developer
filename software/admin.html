@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#000000">
   <title>Painel de entregas</title>
   <link rel="stylesheet" href="admin.css">
-  <script src="admin.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -44,7 +43,7 @@
 
       <div class="sidebar-note">
         <span class="live-dot" aria-hidden="true"></span>
-        <div><strong>Painel administrativo</strong><small>Dados locais</small></div>
+        <div><strong>Painel administrativo</strong><small>Versão estática</small></div>
       </div>
     </aside>
 
@@ -52,12 +51,8 @@
       <header class="topbar">
         <div class="breadcrumb">Administração <span>/</span> <strong id="breadcrumb-current">Visão geral</strong></div>
         <div class="topbar-actions">
-          <span class="local-status"><span class="live-dot" aria-hidden="true"></span><span id="backend-state">Modo de demonstração</span></span>
+          <span class="local-status"><span class="live-dot" aria-hidden="true"></span><span id="backend-state">Versão estática</span></span>
           <a class="button button-secondary" href="loja.html">Abrir loja</a>
-          <button class="button button-primary" id="import-button" type="button">
-            <span aria-hidden="true">＋</span> Importar dados
-          </button>
-          <input id="file-input" type="file" accept=".dat,application/octet-stream" hidden>
         </div>
       </header>
 
@@ -65,7 +60,7 @@
         <div>
           <p class="eyebrow">ACOMPANHAMENTO</p>
           <h1 id="page-title">Visão geral</h1>
-          <p class="page-subtitle" id="page-subtitle">Acompanhe lojas, clientes e conexões de entrega em um só lugar.</p>
+          <p class="page-subtitle" id="page-subtitle">Visualização estática; dados e operações administrativas estão desativados.</p>
         </div>
         <span class="date-chip"><span aria-hidden="true">◷</span> Atualizado agora</span>
       </section>
@@ -73,22 +68,22 @@
       <section class="stats-grid" id="stats-grid" aria-label="Resumo">
         <article class="stat-card">
           <div class="stat-top"><span>Lojas cadastradas</span><span class="stat-icon purple" aria-hidden="true">⌂</span></div>
-          <strong id="store-count">0</strong>
-          <small id="store-note">Dados de exemplo</small>
+          <strong id="store-count">N/D</strong>
+          <small id="store-note">Indisponível</small>
         </article>
         <article class="stat-card">
           <div class="stat-top"><span>Clientes</span><span class="stat-icon blue" aria-hidden="true">♙</span></div>
-          <strong id="client-count">0</strong>
-          <small id="client-note">Dados de exemplo</small>
+          <strong id="client-count">N/D</strong>
+          <small id="client-note">Indisponível</small>
         </article>
         <article class="stat-card">
           <div class="stat-top"><span>Pedidos</span><span class="stat-icon orange" aria-hidden="true">↗</span></div>
-          <strong id="delivery-count">0</strong>
-          <small id="delivery-note">Simulação local</small>
+          <strong id="delivery-count">N/D</strong>
+          <small id="delivery-note">Indisponível</small>
         </article>
         <article class="stat-card">
           <div class="stat-top"><span>Conexões no grafo</span><span class="stat-icon green" aria-hidden="true">⤳</span></div>
-          <strong id="connection-count">0</strong>
+          <strong id="connection-count">N/D</strong>
           <small>Pedidos ligados aos clientes</small>
         </article>
       </section>
@@ -99,7 +94,7 @@
             <h2>Conexões e relógios por pedido</h2>
             <p>Cada linha liga o cliente ao pedido; o relógio no nó mostra o andamento da entrega.</p>
           </div>
-          <span class="demo-badge" id="graph-data-badge"><span aria-hidden="true">●</span> Simulação local</span>
+          <span class="demo-badge" id="graph-data-badge"><span aria-hidden="true">●</span> Sem dados</span>
         </div>
         <div class="graph-legend">
           <span><i class="legend-dot client-dot"></i> Clientes</span>
@@ -112,7 +107,7 @@
         <div class="graph-wrap">
           <svg id="delivery-graph" class="delivery-graph" viewBox="0 0 1100 550" role="group" aria-label="Grafo com pedidos ligados aos clientes e relógios interativos"></svg>
         </div>
-        <p class="graph-footnote">Clique em um relógio do grafo para ampliar o mostrador e consultar o cliente, ETA, setor, situação e próxima etapa. Com o servidor local ativo, pedidos e mudanças de status são gravados em pedidos.dat.</p>
+        <p class="graph-footnote">Dados e interações do grafo não estão disponíveis nesta versão estática.</p>
       </section>
 
       <dialog class="clock-details-dialog" id="clock-details-dialog" aria-labelledby="clock-detail-title">
@@ -134,7 +129,7 @@
         <div class="card-heading records-heading">
           <div>
             <h2 id="records-title">Lojas cadastradas</h2>
-            <p id="records-description">Dados importados do arquivo loja.dat.</p>
+            <p id="records-description">Dados indisponíveis nesta versão estática.</p>
           </div>
           <div class="record-actions">
             <label class="search-box">
@@ -151,7 +146,7 @@
           <div class="client-form-heading">
             <div>
               <h3 id="client-form-title">Novo cliente</h3>
-              <p>Com o servidor local ativo, o cadastro é gravado em clientes.dat. Sem o servidor, o painel prepara o arquivo para download.</p>
+              <p>O cadastro está desativado nesta versão estática.</p>
             </div>
             <button class="icon-button" id="close-client-form" type="button" aria-label="Fechar formulário">×</button>
           </div>
@@ -181,13 +176,12 @@
         <div class="empty-state" id="empty-state" hidden>
           <span class="empty-icon" aria-hidden="true">▤</span>
           <strong id="empty-title">Nenhum registro para mostrar</strong>
-          <span id="empty-description">Importe o arquivo .dat correspondente para carregar os dados.</span>
-          <button class="button button-secondary" id="empty-import-button" type="button">Importar arquivo</button>
+          <span id="empty-description">Dados indisponíveis nesta versão estática.</span>
         </div>
         <div class="table-footer" id="table-footer"></div>
       </section>
 
-      <footer class="page-footer">Painel inicial · Os arquivos são lidos localmente no navegador.</footer>
+      <footer class="page-footer">Painel estático · Nenhuma operação altera dados.</footer>
     </main>
   </div>
 </body>
