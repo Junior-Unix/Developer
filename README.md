@@ -17,23 +17,24 @@ Na raiz do repositório:
 docker compose up --build
 ```
 
-O container `hortifruti` roda o software da loja em Debian 13 Trixie com Python
-e atende diretamente em <http://127.0.0.1:8000/loja.html> e
-<http://127.0.0.1:8000/admin.html>. O Apache atende em
-<http://127.0.0.1:8080/loja.html> e <http://127.0.0.1:8080/admin.html>, servindo
-a interface e encaminhando a API ao container Debian pela rede privada do
-Compose. Os dois endereços compartilham API, estoque e pedidos. Os dados
-persistem em `servidor-teste-python/` ao parar os containers com `Ctrl+C`.
-Para usar, por exemplo, as portas `8001` e `8081`, respectivamente:
+O container `hortifruti` roda o software da loja em Debian 13 Trixie com Python.
+O Apache serve a interface em <http://127.0.0.1:8080/loja.html> e
+<http://127.0.0.1:8080/admin.html>, encaminhando as chamadas da API ao
+container Debian. Apenas o Apache publica uma porta no host; o backend fica
+acessível somente na rede privada do Compose. O Apache encontra o backend pelo
+nome do serviço e porta (`hortifruti:8000`), sem IP fixo. Os dados persistem em
+`servidor-teste-python/` ao parar os containers com `Ctrl+C`.
+
+Para mudar a porta web, por exemplo para `8081`:
 
 ```sh
-HORTIFRUTI_PORT=8001 APACHE_PORT=8081 docker compose up --build
+APACHE_PORT=8081 docker compose up --build
 ```
 
-O simulador usa o endereço Python por padrão ou pode apontar ao Apache:
+O simulador usa o Apache na porta `8080` por padrão. Se alterar a porta:
 
 ```sh
-HORTIFRUTI_URL=http://127.0.0.1:8080 python3 servidor-teste-python/simular_compras.py 25
+HORTIFRUTI_URL=http://127.0.0.1:8081 python3 servidor-teste-python/simular_compras.py 25
 ```
 
 Para executar em segundo plano, use `docker compose up --build -d`; para
@@ -64,7 +65,8 @@ python3 servidor-teste-python/simular_compras.py 25
 ```
 
 Ao executar o servidor Python diretamente em vez de usar Docker, o simulador
-continua usando `http://127.0.0.1:8000` por padrão.
+deve apontar para `http://127.0.0.1:8000`, por exemplo com
+`HORTIFRUTI_URL=http://127.0.0.1:8000`.
 
 ## Ferramentas C
 
