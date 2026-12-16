@@ -18,7 +18,8 @@ docker compose up --build
 ```
 
 O container `hortifruti` roda o software da loja em Debian 13 Trixie com Python.
-O Apache serve a interface em <http://127.0.0.1:8080/loja.html> e
+O Apache serve a loja diretamente em <http://127.0.0.1:8080> (ou
+<http://127.0.0.1:8080/loja.html>) e o painel em
 <http://127.0.0.1:8080/admin.html>, encaminhando as chamadas da API ao
 container Debian. Apenas o Apache publica uma porta no host; o backend fica
 acessível somente na rede privada do Compose. O Apache encontra o backend pelo

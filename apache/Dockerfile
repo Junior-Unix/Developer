@@ -5,6 +5,8 @@ RUN sed -i \
     -e 's/^#LoadModule proxy_http_module /LoadModule proxy_http_module /' \
     /usr/local/apache2/conf/httpd.conf
 
+RUN rm -f /usr/local/apache2/htdocs/index.html
+
 COPY software/ /usr/local/apache2/htdocs/
 COPY apache/hortifruti.conf /usr/local/apache2/conf/extra/hortifruti.conf
 
